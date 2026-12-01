@@ -38,7 +38,13 @@
       width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
       color: white; background: var(--blue); font-size: 21px;
     }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
     .badge { color: var(--muted); font-size: 13px; }
+    .signin-button {
+      min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px;
+      background: white; color: var(--blue); font-weight: 600; cursor: pointer;
+    }
+    .signin-button:hover { background: #f8faff; border-color: #b7c9e8; }
     main { width: min(940px, calc(100% - 36px)); margin: 52px auto; }
     .hero { margin-bottom: 28px; }
     .eyebrow { color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -63,7 +69,7 @@
       background: var(--blue); color: white; font-weight: 600; cursor: pointer;
     }
     .button:hover { background: #1765cc; }
-    .button:focus-visible, a:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 3px; }
+    .button:focus-visible, a:focus-visible, .signin-button:focus-visible, .dialog-close:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 3px; }
     .error { min-height: 22px; margin: 12px 0 0; color: #b3261e; }
     .notice { margin-top: 20px; padding: 12px 14px; border-radius: 9px; background: #f1f3f4; color: var(--muted); font-size: 13px; }
     .library { display: none; }
@@ -83,8 +89,19 @@
     .game p { margin: 0; color: var(--muted); font-size: 13px; }
     .launch { margin-top: auto; padding-top: 15px; color: var(--blue); font-weight: 600; font-size: 13px; }
     .fineprint { margin-top: 28px; color: var(--muted); font-size: 12px; }
+    dialog {
+      width: min(440px, calc(100% - 32px)); padding: 26px; border: 1px solid var(--line);
+      border-radius: 16px; color: var(--ink); box-shadow: 0 12px 40px #20212430;
+    }
+    dialog::backdrop { background: #20212466; }
+    dialog h2 { margin: 0 0 10px; }
+    dialog p { color: var(--muted); }
+    .dialog-close { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }
     @media (max-width: 560px) {
       .topbar { height: 64px; padding: 0 18px; }
+      .header-actions { gap: 8px; }
+      .badge { display: none; }
+      .signin-button { padding: 0 11px; font-size: 13px; }
       main { margin: 34px auto; }
       .panel { padding: 22px; }
       .welcome { align-items: flex-start; flex-direction: column; }
@@ -94,8 +111,17 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Class Arcade</span></div>
-    <span class="badge">A classroom-inspired game hub</span>
+    <div class="header-actions">
+      <span class="badge">A classroom-inspired game hub</span>
+      <button class="signin-button" id="school-signin" type="button">Sign in with school account</button>
+    </div>
   </header>
+
+  <dialog id="signin-dialog" aria-labelledby="signin-title">
+    <h2 id="signin-title">School account sign-in</h2>
+    <p>Google school sign-in has not been connected for this site yet. For your safety, don’t enter your school password here. The site owner must set up Google OAuth with a trusted backend before sign-in can work.</p>
+    <button class="dialog-close" id="close-signin" type="button">Close</button>
+  </dialog>
 
   <main>
     <section class="hero" aria-labelledby="page-title">
@@ -152,6 +178,10 @@
     const gate = document.getElementById('gate');
     const library = document.getElementById('library');
     const error = document.getElementById('error');
+    const signinDialog = document.getElementById('signin-dialog');
+
+    document.getElementById('school-signin').addEventListener('click', () => signinDialog.showModal());
+    document.getElementById('close-signin').addEventListener('click', () => signinDialog.close());
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
