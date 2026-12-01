@@ -1,1 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Class Arcade</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #5f6368;
+      --blue: #1a73e8;
+      --line: #dadce0;
+      --surface: #fff;
+      --canvas: #f6f8fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 Arial, Helvetica, sans-serif;
+    }
+    button, input { font: inherit; }
+    .topbar {
+      height: 72px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      color: white; background: var(--blue); font-size: 21px;
+    }
+    .badge { color: var(--muted); font-size: 13px; }
+    main { width: min(940px, calc(100% - 36px)); margin: 52px auto; }
+    .hero { margin-bottom: 28px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 16px; }
+    .panel {
+      max-width: 560px; padding: 28px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--surface); box-shadow: 0 2px 8px #2021240a;
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 21px; }
+    .subtext { color: var(--muted); margin: 0 0 24px; }
+    .field { margin: 18px 0; }
+    label { display: block; margin-bottom: 7px; font-weight: 600; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid #bdc1c6; border-radius: 8px;
+      outline: none; background: white;
+    }
+    input:focus { border: 2px solid var(--blue); padding: 12px 13px; }
+    .help { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .button {
+      min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px;
+      background: var(--blue); color: white; font-weight: 600; cursor: pointer;
+    }
+    .button:hover { background: #1765cc; }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 3px; }
+    .error { min-height: 22px; margin: 12px 0 0; color: #b3261e; }
+    .notice { margin-top: 20px; padding: 12px 14px; border-radius: 9px; background: #f1f3f4; color: var(--muted); font-size: 13px; }
+    .library { display: none; }
+    .library.visible { display: block; }
+    .welcome { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .welcome h2 { margin: 0; font-size: 25px; }
+    .welcome p { margin: 4px 0 0; color: var(--muted); }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .game {
+      min-height: 170px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+      text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s;
+    }
+    .game:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #20212414; }
+    .game-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #e8f0fe; font-size: 23px; }
+    .game h3 { margin: 15px 0 3px; font-size: 17px; }
+    .game p { margin: 0; color: var(--muted); font-size: 13px; }
+    .launch { margin-top: auto; padding-top: 15px; color: var(--blue); font-weight: 600; font-size: 13px; }
+    .fineprint { margin-top: 28px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 560px) {
+      .topbar { height: 64px; padding: 0 18px; }
+      main { margin: 34px auto; }
+      .panel { padding: 22px; }
+      .welcome { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Class Arcade</span></div>
+    <span class="badge">A classroom-inspired game hub</span>
+  </header>
 
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Your class, your games</div>
+      <h1 id="page-title">Welcome to the arcade</h1>
+      <p>Enter your class details to open the game library.</p>
+    </section>
+
+    <section class="panel" id="gate" aria-labelledby="gate-title">
+      <h2 id="gate-title">Join your class</h2>
+      <p class="subtext">Ask your teacher for the class code and access key.</p>
+      <form id="access-form">
+        <div class="field">
+          <label for="class-code">Class code</label>
+          <input id="class-code" name="classCode" autocomplete="off" required placeholder="Enter class code">
+        </div>
+        <div class="field">
+          <label for="access-key">Class access key</label>
+          <input id="access-key" name="accessKey" type="password" autocomplete="off" required placeholder="Enter class access key">
+          <p class="help">This is a class-specific key, not your Google or school account password.</p>
+        </div>
+        <button class="button" type="submit">Open game library</button>
+        <p class="error" id="error" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="notice"><strong>Demo setup:</strong> use class code <code>PLAY</code> and access key <code>ARCADE</code>. This front-end demo does not securely authenticate users; don't enter a real password.</div>
+    </section>
+
+    <section class="library" id="library" aria-labelledby="library-title" aria-live="polite">
+      <div class="welcome">
+        <div><h2 id="library-title">Game library</h2><p id="class-label">You’re in. Pick a game to play.</p></div>
+        <button class="button" id="leave-button" type="button">Leave class</button>
+      </div>
+      <div class="games">
+        <a class="game" href="https://play2048.co/" target="_blank" rel="noopener noreferrer">
+          <span class="game-icon" aria-hidden="true">🔢</span><h3>2048</h3><p>Combine the tiles and reach 2048.</p><span class="launch">Play game ↗</span>
+        </a>
+        <a class="game" href="https://www.chess.com/play/computer" target="_blank" rel="noopener noreferrer">
+          <span class="game-icon" aria-hidden="true">♟️</span><h3>Chess</h3><p>Play a match against the computer.</p><span class="launch">Play game ↗</span>
+        </a>
+        <a class="game" href="https://sudoku.com/" target="_blank" rel="noopener noreferrer">
+          <span class="game-icon" aria-hidden="true">🧩</span><h3>Sudoku</h3><p>Fill the grid with logic and focus.</p><span class="launch">Play game ↗</span>
+        </a>
+      </div>
+      <p class="fineprint">Games open on their own websites. Follow your school’s rules for online games.</p>
+    </section>
+  </main>
+
+  <script>
+    // Demo-only gate: values in client-side code are visible to visitors.
+    // Replace this with server-side authentication before using for a real class.
+    const DEMO_CLASS_CODE = 'PLAY';
+    const DEMO_ACCESS_KEY = 'ARCADE';
+    const form = document.getElementById('access-form');
+    const gate = document.getElementById('gate');
+    const library = document.getElementById('library');
+    const error = document.getElementById('error');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const classCode = document.getElementById('class-code').value.trim();
+      const accessKey = document.getElementById('access-key').value;
+      if (classCode.toUpperCase() !== DEMO_CLASS_CODE || accessKey !== DEMO_ACCESS_KEY) {
+        error.textContent = 'That class code or access key wasn’t recognized. Check with your teacher and try again.';
+        return;
+      }
+      error.textContent = '';
+      document.getElementById('class-label').textContent = `You joined class ${DEMO_CLASS_CODE}. Pick a game to play.`;
+      gate.hidden = true;
+      library.classList.add('visible');
+      document.getElementById('library-title').focus?.();
+    });
+
+    document.getElementById('leave-button').addEventListener('click', () => {
+      library.classList.remove('visible');
+      gate.hidden = false;
+      form.reset();
+      document.getElementById('class-code').focus();
+    });
+  </script>
+</body>
+</html>
